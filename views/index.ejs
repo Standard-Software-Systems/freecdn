@@ -2,20 +2,21 @@
 <html lang="en">
 <head>
     <link rel="shortcut icon" href="/assets/logo.png">
-    <%- include('_header', { backend: backend, config: config, con: con, loggedIn: loggedIn }); %>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
     <meta name="theme-color" content="#0C1017">
     <meta property="og:url" content="<%= config.domain %>">
     <meta property="og:title" content="<%= config.seoSettings.title %>">
     <meta property="og:description" content="<%= config.seoSettings.description %>">
     <meta property="og:image" content="/assets/logo.png">
     <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Exo:500,500italic,700,700italic,400,400italic,600,600italic,900,900italic">
-    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="/css/main.css">
     <title>FreeCDN</title>
 </head>
 <body>
+    <%- include('_header') %>
     <h1>👋 Hey There!</h1>
     <p>To get started with FreeCDN and get to uploading, feel free to check out <a href="https://docs.jthe.dev/our-projects/free-cdn/free-cdn-setup">our documentation</a>!</p>
     <div class="container text-center">

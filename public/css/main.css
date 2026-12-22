@@ -135,3 +135,48 @@ footer {
     transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
     margin-bottom: 5px;
 }
+.freecdn-nav { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: .55rem 1rem; }
+.freecdn-nav a { color: #8ab2ff; }
+.library { color: #f0f3fb; padding-bottom: 2rem; }
+.library section { margin: 1.5rem 0; }
+.library h2 { font-size: 1.3rem; }
+.library small { display: block; color: #bdc8dc; margin: .35rem 0; }
+.library a { color: #8ab2ff; }
+.library .btn-primary { color: white; }
+.library .btn-outline-primary { color: #8ab2ff; }
+.library .btn-outline-primary:hover { color: white; }
+.library .btn-outline-danger { color: #ff9b9d; }
+.library .btn-outline-danger:hover { color: white; }
+.library label, .library input[type="file"] { display: block; margin: .5rem 0; max-width: 100%; }
+.library .btn { margin-block: .25rem; }
+.library-actions, .photo-actions { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.library-actions { justify-content: center; margin-bottom: 1rem; }
+.library-panel, .empty-panel {
+    background: #171a22;
+    border: 1px solid #303849;
+    border-radius: .6rem;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+.library-panel summary { cursor: pointer; }
+.album-details-form { max-width: 38rem; }
+.narrow-panel { max-width: 32rem; margin-inline: auto; }
+.library-settings, .library-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .9rem; }
+.library-settings { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.library-card { min-width: 0; background: #171a22; border: 1px solid #303849; border-radius: .6rem; overflow: hidden; }
+.library-grid .library-card { margin: 0; }
+.library-card img, .album-card-preview { display: block; width: 100%; height: 10rem; background: #111620; object-fit: cover; }
+.album-card-preview:has(span) { display: grid; place-items: center; color: #bdc8dc; }
+.library-card-body { display: grid; gap: .3rem; padding: .75rem; }
+.library-card-body h2 { margin: 0; overflow-wrap: anywhere; }
+.photo-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.photo-picker { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); margin: 1rem 0; }
+.photo-picker img { height: 6rem; }
+.photo-picker .library-card-body { display: block; }
+.photo-picker input { display: inline; }
+.album-description { white-space: pre-wrap; overflow-wrap: anywhere; }
+.album-order select { max-width: 25rem; }
+.album-viewer { border: 1px solid #303849; border-radius: .6rem; color: white; background: #111620; max-width: 96vw; }
+.album-viewer img { display: block; max-height: 76vh; max-width: min(90vw, 90rem); margin: auto; object-fit: contain; }
+.album-viewer::backdrop { background: rgba(0, 0, 0, .83); }
+.library progress { width: 100%; margin-top: .5rem; }

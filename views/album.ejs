@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('_head') %>
+    <title><%= album.title %> · FreeCDN</title>
+</head>
+<body>
+<%- include('_header') %>
+<main class="container library">
+    <% const path = albumPath(album.id); %>
+    <% if (mine) { %><a href="/albums">My albums</a><% } %>
+    <h1><%= album.title %></h1>
+    <% if (album.description) { %><p class="album-description"><%= album.description %></p><% } %>
+    <p><%= photos.length %> <%= photos.length === 1 ? 'photo' : 'photos' %><% if (mine) { %> · <%= album.visibility %><% } %></p>
+    <div class="library-actions">
+        <% if (mine) { %><a class="btn btn-outline-primary" href="<%= path + (editing ? '' : '?edit=1') %>"><%= editing ? 'View gallery' : 'Manage album' %></a><% } %>
+        <% if (album.visibility !== 'private') { %>
+            <button class="btn btn-primary" type="button" data-copy="<%= config.domain + path %>">Copy album link</button>
+            <span class="copy-status" role="status"></span>
+        <% } %>
+    </div>
+
+    <% if (editing) { %>
+        <div class="library-settings">
+            <form class="library-panel" method="post" enctype="multipart/form-data" action="<%= path %>/upload" data-upload>
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <label for="photos">Upload photos</label>
+                <input id="photos" type="file" name="files" accept="image/jpeg,image/png,image/gif,image/webp" multiple required>
+                <small>Up to <%= limits.files %> files per upload. New photos will be <%= album.visibility === 'private' ? 'private' : 'public' %>.</small>
+                <button class="btn btn-primary">Upload</button>
+                <progress max="100" hidden></progress>
+                <span role="status"></span>
+            </form>
+
+            <details class="library-panel">
+                <summary>Album details</summary>
+                <form class="album-details-form" method="post" action="<%= path %>/details">
+                    <input type="hidden" name="_csrf" value="<%= csrf %>">
+                    <input type="hidden" name="revision" value="<%= album.revision %>">
+                    <label for="title">Title</label>
+                    <input class="form-control" id="title" name="title" value="<%= album.title %>" maxlength="120" required>
+                    <label for="description">Description (optional)</label>
+                    <textarea class="form-control" id="description" name="description" maxlength="1000" rows="2"><%= album.description %></textarea>
+                    <%- include('_visibility', { visibility: album.visibility }) %>
+                    <button class="btn btn-primary">Save details</button>
+                </form>
+            </details>
+        </div>
+
+        <details class="library-panel" <%= page ? 'open' : '' %>>
+            <summary>Add images from My Folder</summary>
+            <% if (existing.length) { %>
+                <form method="post" action="<%= path %>/existing">
+                    <input type="hidden" name="_csrf" value="<%= csrf %>">
+                    <input type="hidden" name="revision" value="<%= album.revision %>">
+                    <div class="library-grid photo-picker">
+                    <% for (const item of existing) { %>
+                        <label class="library-card">
+                            <img loading="lazy" src="<%= item.url %>" alt="">
+                            <span class="library-card-body photo-name"><input type="checkbox" name="image" value="<%= item.id %>"> <%= item.name %></span>
+                        </label>
+                    <% } %>
+                    </div>
+                    <button class="btn btn-primary">Add selected images</button>
+                </form>
+            <% } else { %><p>There are no eligible images on this page.</p><% } %>
+            <div class="library-actions">
+                <% if (page) { %><a href="<%= path %>?edit=1&amp;page=<%= page - 1 %>">Previous images</a><% } %>
+                <% if (hasNext) { %><a href="<%= path %>?edit=1&amp;page=<%= page + 1 %>">More images</a><% } %>
+            </div>
+        </details>
+
+        <% if (photos.length) { %>
+            <form class="library-panel album-order" id="album-order" method="post" action="<%= path %>/order">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <input type="hidden" name="revision" value="<%= album.revision %>">
+                <input type="hidden" name="order" value="<%= photos.map(photo => photo.id).join(',') %>">
+                <label for="cover">Album cover</label>
+                <select name="cover" id="cover" class="form-control">
+                    <option value="">First image</option>
+                    <% for (const photo of photos) { %>
+                        <option value="<%= photo.id %>" <%= album.cover_id === photo.id ? 'selected' : '' %>><%= photo.name %></option>
+                    <% } %>
+                </select>
+                <button class="btn btn-primary">Save order and cover</button>
+                <span role="status"></span>
+            </form>
+        <% } %>
+    <% } %>
+
+    <% if (!photos.length) { %><p class="empty-panel">This album has no photos yet.</p><% } %>
+    <div class="library-grid" data-gallery>
+    <% for (const photo of photos) { %>
+        <article class="library-card" data-photo="<%= photo.id %>">
+            <a data-view href="<%= photo.url %>"><img loading="lazy" src="<%= photo.url %>" alt="<%= photo.name %>"></a>
+            <div class="library-card-body">
+                <span class="photo-name"><%= photo.name %></span>
+                <a href="<%= photo.url %>">Open original</a>
+                <% if (editing) { %>
+                    <div class="photo-actions">
+                        <button class="btn btn-sm btn-outline-primary" type="button" data-move="-1" aria-label="Move <%= photo.name %> earlier">↑</button>
+                        <button class="btn btn-sm btn-outline-primary" type="button" data-move="1" aria-label="Move <%= photo.name %> later">↓</button>
+                        <form method="post" action="<%= path %>/remove/<%= photo.id %>">
+                            <input type="hidden" name="_csrf" value="<%= csrf %>">
+                            <input type="hidden" name="revision" value="<%= album.revision %>">
+                            <button class="btn btn-sm btn-outline-danger">Remove from album</button>
+                        </form>
+                    </div>
+                <% } %>
+            </div>
+        </article>
+    <% } %>
+    </div>
+
+    <% if (photos.length) { %>
+        <dialog class="album-viewer" aria-label="Full image">
+            <div class="library-actions">
+                <button type="button" class="btn btn-outline-light" data-step="-1">Previous</button>
+                <span role="status"></span>
+                <button type="button" class="btn btn-outline-light" data-step="1">Next</button>
+                <form method="dialog"><button class="btn btn-outline-light">Close</button></form>
+            </div>
+            <img alt="">
+        </dialog>
+    <% } %>
+    <% if (editing) { %>
+        <details class="library-panel">
+            <summary>Delete album</summary>
+            <form method="post" action="<%= path %>/delete">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <input type="hidden" name="revision" value="<%= album.revision %>">
+                <label><input type="checkbox" name="confirm" value="yes" required> Delete this album and keep its original images in My Folder.</label>
+                <button class="btn btn-outline-danger">Delete album</button>
+            </form>
+        </details>
+    <% } %>
+</main>
+<%- include('_footer') %>
+</body>
+</html>

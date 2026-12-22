@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('_head') %>
+    <title>Albums · FreeCDN</title>
+</head>
+<body>
+<%- include('_header') %>
+<main class="container library">
+    <h1>My albums</h1>
+    <details class="library-panel" <%= albums.length ? '' : 'open' %>>
+        <summary>Create an album</summary>
+        <form method="post" action="/albums" class="album-details-form">
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <label for="title">Title</label>
+            <input class="form-control" id="title" name="title" maxlength="120" required>
+            <label for="description">Description (optional)</label>
+            <textarea class="form-control" id="description" name="description" maxlength="1000" rows="2"></textarea>
+            <%- include('_visibility', { visibility: 'private' }) %>
+            <button class="btn btn-primary">Create album</button>
+        </form>
+    </details>
+    <% if (!albums.length) { %>
+        <p class="empty-panel">Your albums will appear here. Create one to organize new uploads or images already in your Drive.</p>
+    <% } %>
+    <div class="library-grid">
+        <% for (const album of albums) { %>
+            <article class="library-card">
+                <a class="album-card-preview" href="/albums/<%= album.id %>" aria-label="Open <%= album.title %>">
+                    <% if (album.cover) { %><img loading="lazy" src="<%= album.cover.url %>" alt=""><% } else { %><span>No photos yet</span><% } %>
+                </a>
+                <div class="library-card-body">
+                    <h2 class="h5"><a href="/albums/<%= album.id %>"><%= album.title %></a></h2>
+                    <span><%= album.photo_count %> <%= album.photo_count === 1 ? 'photo' : 'photos' %> · <%= album.visibility %></span>
+                </div>
+            </article>
+        <% } %>
+    </div>
+</main>
+<%- include('_footer') %>
+</body>
+</html>

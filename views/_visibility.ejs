@@ -1,0 +1,7 @@
+<label for="visibility">Visibility</label>
+<select class="form-control" id="visibility" name="visibility" aria-describedby="visibility-help">
+    <option value="private" <%= visibility === 'private' ? 'selected' : '' %>>Private</option>
+    <option value="unlisted" <%= visibility === 'unlisted' ? 'selected' : '' %>>Unlisted</option>
+    <option value="public" <%= visibility === 'public' ? 'selected' : '' %>>Public</option>
+</select>
+<small id="visibility-help">Private albums require your sign-in. Anyone with the link can open an unlisted album. Public albums also appear on your Drive. Existing public image links keep working in every album.</small>

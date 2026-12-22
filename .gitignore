@@ -1,4 +1,7 @@
 config-save.js
 config.js
 node_modules/
-package-lock.json
+.freecdn-media/
+.env
+.env.*
+!.env.example
